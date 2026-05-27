@@ -21,14 +21,23 @@ public class UserDaoImpl implements UserDao{
 
     //удалить пользователя
     @Override
-    public void delete(User user) {
-        entityManager.remove(user);
+    public void delete(Long id) {
+        User user = entityManager.find(User.class, id);
+        if (user != null) {
+            entityManager.remove(user);
+        }
     }
 
     //обновить данные пользователя
     @Override
-    public void edit(User user) {
-        entityManager.merge(user);
+    public void update(Long id, String firstName, String lastName, String email) {
+        User user = entityManager.find(User.class, id);
+        if (user != null) {
+            user.setFirstName(firstName);
+            user.setLastName(lastName);
+            user.setEmail(email);
+            entityManager.merge(user);
+        }
     }
 
     //вывести список пользователей
@@ -37,6 +46,11 @@ public class UserDaoImpl implements UserDao{
     public List<User> listUsers() {
         Query query= entityManager.createQuery("from User");
         return query.getResultList();
+    }
+
+    @Override
+    public User findById(Long id){
+        return entityManager.find(User.class, id);
     }
 
 }

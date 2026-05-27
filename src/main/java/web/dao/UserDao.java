@@ -6,8 +6,9 @@ import java.util.List;
 
 public interface UserDao {
     void add(User user);
-    void delete(User user);
-    void edit(User user);
+    void delete(Long id);
     List<User> listUsers();
+    User findById(Long id);
+    void update(Long id, String firstName, String lastName, String email);
 
 }

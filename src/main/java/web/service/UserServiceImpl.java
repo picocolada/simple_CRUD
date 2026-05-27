@@ -22,19 +22,24 @@ public class UserServiceImpl implements UserService{
 
     @Transactional
     @Override
-    public void delete(User user) {
-        userDao.add(user);
+    public void delete(Long id) {
+        userDao.delete(id);
     }
 
     @Transactional
     @Override
-    public void edit(User user) {
-        userDao.add(user);
+    public void update(Long id, String firstName, String lastName, String email){
+        userDao.update(id, firstName, lastName, email);
     }
 
     @Transactional(readOnly = true)
     @Override
     public List<User> listUsers() {
         return userDao.listUsers();
+    }
+
+    @Override
+    public User findById(Long id) {
+        return userDao.findById(id);
     }
 }
