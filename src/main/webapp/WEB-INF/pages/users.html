@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+</head>
+<body>
+<h1>Users</h1>
+
+<ul style="list-style-type: none; padding-left: 0;">
+    <li th:each="user : ${users}">
+        <a th:text="${user.id} + '. ' + ${user.firstName} + ' ' + ${user.lastName}">
+            User name
+        </a>
+        (email: <span th:text="${user.email}"></span>)
+    </li>
+</ul>
+
+<h2>Add user</h2>
+<form th:action="@{/users}" method="post">
+
+    <label>
+        Name:
+        <input type="text" name="firstName">
+    </label>
+    <br><br>
+
+    <label>
+        Last name:
+        <input type="text" name="lastName">
+    </label>
+    <br><br>
+
+    <label>
+        email:
+        <input type="text" name="email">
+    </label>
+    <br><br>
+    <button type="submit">Save</button>
+</form>
+
+<br><br>
+
+<h2>Edit user info</h2>
+<form th:action="@{/users/edit}" method="get">
+
+    <label>
+        Id:
+        <input type="number" name="id" required min="1">
+    </label>
+
+    <br><br>
+
+    <button type="submit">Edit</button>
+</form>
+
+<br><br>
+
+<h2>Delete User</h2>
+<form th:action="@{/users/delete}" method="post">
+
+    <label>
+        Id:
+        <input type="number" name="id" required min="1">
+    </label>
+
+    <br><br>
+
+    <button type="submit">Delete</button>
+</form>
+</body>
+</html>
