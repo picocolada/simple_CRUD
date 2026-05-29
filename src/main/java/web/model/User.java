@@ -1,6 +1,7 @@
 package web.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.*;
 
 @Entity
 @Table(name = "users")
@@ -10,13 +11,19 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message="Please provide your first name")
     @Column(name = "name")
     private String firstName;
 
+    @NotBlank(message="Please provide your last name")
     @Column(name = "last_name")
     private String lastName;
 
-    @Column(name = "email")
+
+    @Email
+    @Size(min=6, max=80)
+    @NotBlank(message="Invalid email")
+    @Column(name = "email", unique=true)
     private String email;
 
     public User() {}

@@ -7,25 +7,28 @@
 <body>
 <h1>Edit User <span th:text="${user.id}"></span></h1>
 
-<form th:action="@{/users/edit/{id}(id=${user.id})}" method="post">
+<form th:action="@{/users/edit/{id}(id=${user.id})}" method="post" th:object="${user}">
 
   <label>
     Name:
-    <input type="text" name="firstName" th:value="${user.firstName}" required>
+    <input type="text" th:field="*{firstName}" required>
+    <span th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
   </label>
 
   <br><br>
 
   <label>
     Last name:
-    <input type="text" name="lastName" th:value="${user.lastName}" required>
+    <input type="text" th:field="*{lastName}" required>
+    <span th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
   </label>
 
   <br><br>
 
   <label>
     Email:
-    <input type="email" name="email" th:value="${user.email}" required>
+    <input type="email" th:field="*{email}" required>
+    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
   </label>
 
   <br><br>

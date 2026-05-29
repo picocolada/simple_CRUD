@@ -9,6 +9,8 @@ public interface UserDao {
     void delete(Long id);
     List<User> listUsers();
     User findById(Long id);
-    void update(Long id, String firstName, String lastName, String email);
+    void update(Long id, User user);
+    boolean existsByEmail(String email);
+    User findByEmail(String email);
 
 }

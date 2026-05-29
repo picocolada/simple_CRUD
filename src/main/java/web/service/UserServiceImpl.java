@@ -17,6 +17,9 @@ public class UserServiceImpl implements UserService{
     @Transactional
     @Override
     public void add(User user) {
+        if (userDao.existsByEmail(user.getEmail())) {
+            throw new RuntimeException("User with email " + user.getEmail() + " already exists");
+        }
         userDao.add(user);
     }
 
@@ -28,8 +31,21 @@ public class UserServiceImpl implements UserService{
 
     @Transactional
     @Override
-    public void update(Long id, String firstName, String lastName, String email){
-        userDao.update(id, firstName, lastName, email);
+    public void update(Long id, User user){
+        User existingUser = userDao.findById(id);
+        if (existingUser == null) {
+            throw new RuntimeException("User with id " + id + " not found");
+        }
+
+        User userWithSameEmail = userDao.findByEmail(user.getEmail());
+        if (userWithSameEmail != null && !userWithSameEmail.getId().equals(id)) {
+            throw new RuntimeException("Email " + user.getEmail() + " is already taken");
+        }
+
+        existingUser.setFirstName(user.getFirstName());
+        existingUser.setLastName(user.getLastName());
+        existingUser.setEmail(user.getEmail());
+        userDao.update(id, user);
     }
 
     @Transactional(readOnly = true)
@@ -38,6 +54,7 @@ public class UserServiceImpl implements UserService{
         return userDao.listUsers();
     }
 
+    @Transactional
     @Override
     public User findById(Long id) {
         return userDao.findById(id);

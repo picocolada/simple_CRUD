@@ -7,66 +7,40 @@
 <body>
 <h1>Users</h1>
 
-<ul style="list-style-type: none; padding-left: 0;">
-    <li th:each="user : ${users}">
-        <a th:text="${user.id} + '. ' + ${user.firstName} + ' ' + ${user.lastName}">
-            User name
-        </a>
-        (email: <span th:text="${user.email}"></span>)
-    </li>
-</ul>
+<table border="1">
+    <thead>
+    <tr>
+        <td>ID</td>
+        <td>Name</td>
+        <td>Last name</td>
+        <td>Email</td>
+        <td>Action</td>
+    </tr>
+    </thead>
 
-<h2>Add user</h2>
-<form th:action="@{/users}" method="post">
-
-    <label>
-        Name:
-        <input type="text" name="firstName">
-    </label>
-    <br><br>
-
-    <label>
-        Last name:
-        <input type="text" name="lastName">
-    </label>
-    <br><br>
-
-    <label>
-        email:
-        <input type="text" name="email">
-    </label>
-    <br><br>
-    <button type="submit">Save</button>
-</form>
-
-<br><br>
-
-<h2>Edit user info</h2>
-<form th:action="@{/users/edit}" method="get">
-
-    <label>
-        Id:
-        <input type="number" name="id" required min="1">
-    </label>
-
-    <br><br>
-
-    <button type="submit">Edit</button>
-</form>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.firstName}"></td>
+        <td th:text="${user.lastName}"></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <form th:action="@{/users/edit}" method="get" style="display: inline;">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit">Edit</button>
+            </form>
+            <form th:action="@{/users/delete}" method="post">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit" >Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
 
 <br><br>
 
-<h2>Delete User</h2>
-<form th:action="@{/users/delete}" method="post">
+<p><a th:href="@{/users/add}" style="font-size: 2em">Add user</a></p>
 
-    <label>
-        Id:
-        <input type="number" name="id" required min="1">
-    </label>
-
-    <br><br>
-
-    <button type="submit">Delete</button>
-</form>
 </body>
 </html>

@@ -30,13 +30,13 @@ public class UserDaoImpl implements UserDao{
 
     //обновить данные пользователя
     @Override
-    public void update(Long id, String firstName, String lastName, String email) {
-        User user = entityManager.find(User.class, id);
-        if (user != null) {
-            user.setFirstName(firstName);
-            user.setLastName(lastName);
-            user.setEmail(email);
-            entityManager.merge(user);
+    public void update(Long id, User user) {
+        User existingUser = entityManager.find(User.class, id);
+        if (existingUser != null) {
+            existingUser.setFirstName(user.getFirstName());
+            existingUser.setLastName(user.getLastName());
+            existingUser.setEmail(user.getEmail());
+            entityManager.merge(existingUser);
         }
     }
 
@@ -51,6 +51,28 @@ public class UserDaoImpl implements UserDao{
     @Override
     public User findById(Long id){
         return entityManager.find(User.class, id);
+    }
+
+    // проверка на уникальность емейла
+    @Override
+    public boolean existsByEmail(String email) {
+        Query query = entityManager.createQuery(
+                "SELECT COUNT(u) FROM User u WHERE u.email = :email"
+        );
+        query.setParameter("email", email);
+        Long count = (Long) query.getSingleResult();
+        return count > 0;
+    }
+
+    //поиск по емейлу
+    @SuppressWarnings("unchecked")
+    @Override
+    public User findByEmail(String email) {
+        Query query = entityManager.createQuery(
+                "SELECT u FROM User u WHERE u.email = :email"
+        );
+        query.setParameter("email", email);
+        return (User) query.getResultList().stream().findFirst().orElse(null);
     }
 
 }
