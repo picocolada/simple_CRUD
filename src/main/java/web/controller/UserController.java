@@ -13,7 +13,7 @@ import javax.validation.Valid;
 @Controller
 @RequestMapping("/users")
 public class UserController {
-    // добавить @Valid
+
     private final UserService userService;
 
     public UserController(UserService userService) {
@@ -35,9 +35,15 @@ public class UserController {
     @PostMapping("/add")
     public String saveUser(@Valid @ModelAttribute User user,
                            BindingResult bindingResult){
+        if (userService.existsByEmail(user.getEmail())) {
+            bindingResult.rejectValue("email", "error.user",
+                    "User with email " + user.getEmail() + " already exists");
+        }
+
         if (bindingResult.hasErrors()) {
             return "addition-page";
         }
+
         userService.add(user);
         return "redirect:/users";
     }
@@ -61,10 +67,18 @@ public class UserController {
     @PostMapping("/edit/{id}")
     public String updateUser(@PathVariable Long id,
                              @Valid @ModelAttribute User user,
-                             BindingResult bindingResult) {
+                             BindingResult bindingResult,
+                             Model model) {
+        User userWithSameEmail = userService.findByEmail(user.getEmail());
+        if (userWithSameEmail != null && !userWithSameEmail.getId().equals(id)) {
+            bindingResult.rejectValue("email", "duplicate",
+                    "Email " + user.getEmail() + " is already taken by another user");
+        }
         if (bindingResult.hasErrors()) {
+            model.addAttribute("user", user);
             return "edit-page";
         }
+
         userService.update(id, user);
         return "redirect:/users";
     }

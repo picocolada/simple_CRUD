@@ -11,18 +11,22 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Size(min=2, max=50, message = "Name must be between 2 and 50 characters")
     @NotBlank(message="Please provide your first name")
+    @Pattern(regexp = "^[a-zA-Z]+$", message = "Name must contain only letters")
     @Column(name = "name")
     private String firstName;
 
+    @Size(min=2, max=50, message = "Last name must be between 2 and 50 characters")
     @NotBlank(message="Please provide your last name")
+    @Pattern(regexp = "^[a-zA-Z]+$", message = "Name must contain only letters")
     @Column(name = "last_name")
     private String lastName;
 
 
-    @Email
+    @Email(message = "Please provide a valid email address")
     @Size(min=6, max=80)
-    @NotBlank(message="Invalid email")
+    @NotBlank(message="Email is required")
     @Column(name = "email", unique=true)
     private String email;
 

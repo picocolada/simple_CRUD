@@ -17,10 +17,13 @@ public class UserServiceImpl implements UserService{
     @Transactional
     @Override
     public void add(User user) {
-        if (userDao.existsByEmail(user.getEmail())) {
-            throw new RuntimeException("User with email " + user.getEmail() + " already exists");
-        }
         userDao.add(user);
+    }
+
+    @Transactional
+    @Override
+    public boolean existsByEmail(String email) {
+        return userDao.existsByEmail(email);
     }
 
     @Transactional
@@ -45,7 +48,13 @@ public class UserServiceImpl implements UserService{
         existingUser.setFirstName(user.getFirstName());
         existingUser.setLastName(user.getLastName());
         existingUser.setEmail(user.getEmail());
-        userDao.update(id, user);
+        userDao.update(id, existingUser);
+    }
+
+    @Transactional
+    @Override
+    public User findByEmail(String email) {
+        return userDao.findByEmail(email);
     }
 
     @Transactional(readOnly = true)

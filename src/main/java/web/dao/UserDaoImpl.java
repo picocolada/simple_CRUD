@@ -36,7 +36,6 @@ public class UserDaoImpl implements UserDao{
             existingUser.setFirstName(user.getFirstName());
             existingUser.setLastName(user.getLastName());
             existingUser.setEmail(user.getEmail());
-            entityManager.merge(existingUser);
         }
     }
 
